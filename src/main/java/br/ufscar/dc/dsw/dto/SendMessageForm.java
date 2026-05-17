@@ -4,13 +4,13 @@ import jakarta.validation.constraints.NotBlank;
 
 public class SendMessageForm {
 
-    @NotBlank
+    @NotBlank(message = "{form.from.notBlank}")
     private String from;
 
-    @NotBlank
+    @NotBlank(message = "{form.to.notBlank}")
     private String to;
 
-    @NotBlank
+    @NotBlank(message = "{form.message.notBlank}")
     private String message;
 
     public String getFrom() {

@@ -42,7 +42,7 @@ public class PostarController {
         if (!sendMessageForm.getFrom().trim().isEmpty()
                 && sendMessageForm.getFrom().equals(sendMessageForm.getTo())) {
             logger.info("From and to equals");
-            bindingResult.reject("FromAndToSame", "From and to are the same");
+            bindingResult.reject("form.fromTo.same");
         }
 
         if (bindingResult.hasErrors()) {
@@ -55,7 +55,7 @@ public class PostarController {
         message.setMessage(sendMessageForm.getMessage());
         messageRepository.save(message);
 
-        redirectAttributes.addFlashAttribute("success", "Mensagem enviada com sucesso");
+        redirectAttributes.addFlashAttribute("successMessageKey", "message.sent.success");
         return "redirect:/mensagens";
     }
 }
