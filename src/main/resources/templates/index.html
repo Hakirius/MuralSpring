@@ -2,18 +2,18 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Mural</title>
+    <title th:text="#{app.title}"></title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
     <div th:insert="~{cabecalho :: siteHeader}"></div>
 
-    <h1>Mural</h1>
+    <h1 th:text="#{app.title}"></h1>
     <ul>
-        <li><a th:href="@{/mensagens}">Ver Mensagens</a></li>
-        <li><a th:href="@{/postar}">Postar uma nova mensagem</a></li>
-        <li><a th:href="@{/cadastro}">Cadastro de usuários</a></li>
-        <li><a th:href="@{/logout}">Logout</a></li>
+        <li><a th:href="@{/mensagens}" th:text="#{nav.messages}"></a></li>
+        <li><a th:href="@{/postar}" th:text="#{nav.post}"></a></li>
+        <li><a th:href="@{/cadastro}" th:text="#{nav.register}"></a></li>
+        <li><a th:href="@{/logout}" th:text="#{nav.logout}"></a></li>
     </ul>
 </body>
 </html>
